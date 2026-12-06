@@ -399,7 +399,7 @@
         subtitle: 'Attacking the opponent net with the puck (Opponent net is at the top)',
         topLabel: 'Opponent Net (Top)',
         viewBox: '0 0 600 580',
-        legendForwards: 'Forwards (LW, C, RW)',
+        legendForwards: 'Forwards (F1, F2, F3)',
         showGoalie: false,
         playerOrder: SKATERS_ONLY_ORDER,
         plays: [
@@ -408,7 +408,7 @@
             buttonLabel: 'Puck: Left Corner',
             badge: 'Offensive Zone with Possession • Our Puck',
             title: 'We Have the Puck in the Left Corner',
-            overview: 'Triangle attack on the left side: LW works the corner, C finds open ice in the high slot, RW battles at the net front, and LD & RD hold the blue line.',
+            overview: 'Triangle attack on the left side: F1 works the puck in the corner, F2 battles in front of the net, F3 finds open ice in the high slot, and LD & RD hold the blue line.',
             puck: { x: 85, y: 85 },
             arrows: [
               { x1: 85, y1: 128, x2: 235, y2: 225, type: 'pass' },
@@ -416,11 +416,11 @@
               { x1: 85, y1: 128, x2: 145, y2: 515, type: 'pass' }
             ],
             positions: {
-              LW: { x: 85, y: 128, roleTitle: 'Left Wing (Puck Carrier)', job: 'Control the puck in the left corner, protect it with your body, and look to pass to the slot, net-front, or back to LD.' },
-              C:  { x: 235, y: 225, roleTitle: 'Center (Slot Support)', job: 'Find soft open ice in the high slot ("bumper" spot) ready for a quick shot or pass to the backdoor.' },
-              RW: { x: 325, y: 145, roleTitle: 'Right Wing (Net-Front)', job: 'Screen the goalie, battle for rebounds at the edge of the crease, and keep your stick on the ice for tips.' },
-              LD: { x: 145, y: 515, roleTitle: 'Left Defenseman (Strong Point)', job: 'Hold the left blue line as a safe outlet pass option. Be ready to walk the line or put a low shot on net.' },
-              RD: { x: 455, y: 515, roleTitle: 'Right Defenseman (Weak Point)', job: 'Hold the right blue line ready for a D-to-D one-timer pass while making sure no opponent sneaks behind you.' }
+              LW: { label: 'F1', roleTitle: 'F1 — Low Forward (Left Corner)', x: 85, y: 128, job: 'Control the puck in the left corner, protect it with your body, and look to pass to F3 in the slot, F2 net-front, or back to LD.' },
+              RW: { label: 'F2', roleTitle: 'F2 — Low Forward (Net Front)', x: 325, y: 145, job: 'Screen the goalie, battle for rebounds at the edge of the crease, and keep your stick on the ice for tips.' },
+              C:  { label: 'F3', roleTitle: 'F3 — High Forward (Slot)', x: 235, y: 225, job: 'Find soft open ice in the high slot ("bumper" spot) ready for a quick shot or pass to the backdoor.' },
+              LD: { x: 145, y: 515, job: 'Hold the left blue line as a safe outlet pass option. Be ready to walk the line or put a low shot on net.' },
+              RD: { x: 455, y: 515, job: 'Hold the right blue line ready for a D-to-D one-timer pass while making sure no opponent sneaks behind you.' }
             }
           },
           {
@@ -428,7 +428,7 @@
             buttonLabel: 'Puck: Right Corner',
             badge: 'Offensive Zone with Possession • Our Puck',
             title: 'We Have the Puck in the Right Corner',
-            overview: 'Mirror attack on the right side: RW works the corner, C finds soft ice in the high slot, LW battles at the net front, and LD & RD lock down the blue line.',
+            overview: 'Mirror attack on the right side: F1 works the puck in the corner, F2 battles in front of the net, F3 finds soft ice in the high slot, and LD & RD lock down the blue line.',
             puck: { x: 515, y: 85 },
             arrows: [
               { x1: 515, y1: 128, x2: 365, y2: 225, type: 'pass' },
@@ -436,11 +436,11 @@
               { x1: 515, y1: 128, x2: 455, y2: 515, type: 'pass' }
             ],
             positions: {
-              RW: { x: 515, y: 128, roleTitle: 'Right Wing (Puck Carrier)', job: 'Control the puck in the right corner, protect it with your body, and look to pass to the slot, net-front, or back to RD.' },
-              C:  { x: 365, y: 225, roleTitle: 'Center (Slot Support)', job: 'Find soft open ice in the high slot ("bumper" spot) ready for a quick shot or pass to the backdoor.' },
-              LW: { x: 275, y: 145, roleTitle: 'Left Wing (Net-Front)', job: 'Screen the goalie, battle for rebounds at the edge of the crease, and keep your stick on the ice for tips.' },
-              LD: { x: 145, y: 515, roleTitle: 'Left Defenseman (Weak Point)', job: 'Hold the left blue line ready for a D-to-D one-timer pass while making sure no opponent sneaks behind you.' },
-              RD: { x: 455, y: 515, roleTitle: 'Right Defenseman (Strong Point)', job: 'Hold the right blue line as a safe outlet pass option. Be ready to walk the line or put a low shot on net.' }
+              RW: { label: 'F1', roleTitle: 'F1 — Low Forward (Right Corner)', x: 515, y: 128, job: 'Control the puck in the right corner, protect it with your body, and look to pass to F3 in the slot, F2 net-front, or back to RD.' },
+              LW: { label: 'F2', roleTitle: 'F2 — Low Forward (Net Front)', x: 275, y: 145, job: 'Screen the goalie, battle for rebounds at the edge of the crease, and keep your stick on the ice for tips.' },
+              C:  { label: 'F3', roleTitle: 'F3 — High Forward (Slot)', x: 365, y: 225, job: 'Find soft open ice in the high slot ("bumper" spot) ready for a quick shot or pass to the backdoor.' },
+              LD: { x: 145, y: 515, job: 'Hold the left blue line ready for a D-to-D one-timer pass while making sure no opponent sneaks behind you.' },
+              RD: { x: 455, y: 515, job: 'Hold the right blue line as a safe outlet pass option. Be ready to walk the line or put a low shot on net.' }
             }
           },
           {
@@ -448,18 +448,18 @@
             buttonLabel: 'Puck: Left Defenseman (LD)',
             badge: 'Offensive Zone with Possession • Our Puck',
             title: 'Puck at Our Left Defenseman (LD)',
-            overview: 'LD quarterbacks the attack from the left blue line! C screens the goalie in front of the net, LW supports the half-wall, and RW hunts backdoor rebounds.',
+            overview: 'LD quarterbacks the attack from the left blue line! F1 screens the goalie in front of the net, F2 hunts backdoor rebounds, and F3 supports the strong-side half-wall.',
             puck: { x: 145, y: 472 },
             arrows: [
               { x1: 145, y1: 515, x2: 295, y2: 82, type: 'pass' },
               { x1: 145, y1: 515, x2: 430, y2: 515, type: 'pass' }
             ],
             positions: {
-              LD: { x: 145, y: 515, roleTitle: 'Left Defenseman (Puck Carrier)', job: 'Keep your head up at the blue line: take a low wrist shot through traffic, pass D-to-D to RD, or rim it back down the boards.' },
-              RD: { x: 455, y: 515, roleTitle: 'Right Defenseman (D-to-D Partner)', job: 'Hold the right blue line open for a D-to-D pass and one-timer, while protecting against a counterattack.' },
-              C:  { x: 295, y: 138, roleTitle: 'Center (Net-Front Screen)', job: 'Stand right in front of the goalie to take away their eyes and tip the point shot, then hunt for rebounds.' },
-              LW: { x: 140, y: 265, roleTitle: 'Left Wing (High Wall / Bumper)', job: 'Stay open along the half-wall as a quick pass option if LD gets pressured at the blue line.' },
-              RW: { x: 375, y: 175, roleTitle: 'Right Wing (Backdoor / Rebound)', job: 'Position near the far post for backdoor tap-ins, rebound cleanup, and wide deflections.' }
+              LD: { x: 145, y: 515, job: 'Keep your head up at the blue line: take a low wrist shot through traffic, pass D-to-D to RD, or rim it back down the boards.' },
+              RD: { x: 455, y: 515, job: 'Hold the right blue line open for a D-to-D pass and one-timer, while protecting against a counterattack.' },
+              C:  { label: 'F1', roleTitle: 'F1 — Low Forward (Net Front)', x: 295, y: 138, job: 'Stand right in front of the goalie to take away their eyes and tip the point shot, then hunt for rebounds.' },
+              RW: { label: 'F2', roleTitle: 'F2 — Low Forward (Backdoor)', x: 375, y: 175, job: 'Position near the far post for backdoor tap-ins, rebound cleanup, and wide deflections.' },
+              LW: { label: 'F3', roleTitle: 'F3 — High Forward (Half-Wall)', x: 140, y: 265, job: 'Stay open along the half-wall as a quick pass option if LD gets pressured at the blue line.' }
             }
           },
           {
@@ -467,18 +467,18 @@
             buttonLabel: 'Puck: Right Defenseman (RD)',
             badge: 'Offensive Zone with Possession • Our Puck',
             title: 'Puck at Our Right Defenseman (RD)',
-            overview: 'RD runs the offense from the right point! C screens the goalie in front of the net, RW supports the right half-wall, and LW hunts backdoor rebounds.',
+            overview: 'RD runs the offense from the right point! F1 screens the goalie in front of the net, F2 hunts backdoor rebounds, and F3 supports the strong-side half-wall.',
             puck: { x: 455, y: 472 },
             arrows: [
               { x1: 455, y1: 515, x2: 305, y2: 82, type: 'pass' },
               { x1: 455, y1: 515, x2: 170, y2: 515, type: 'pass' }
             ],
             positions: {
-              RD: { x: 455, y: 515, roleTitle: 'Right Defenseman (Puck Carrier)', job: 'Keep your head up at the blue line: take a low wrist shot through traffic, pass D-to-D to LD, or rim it back down the boards.' },
-              LD: { x: 145, y: 515, roleTitle: 'Left Defenseman (D-to-D Partner)', job: 'Hold the left blue line open for a D-to-D pass and one-timer, while protecting against a counterattack.' },
-              C:  { x: 305, y: 138, roleTitle: 'Center (Net-Front Screen)', job: 'Stand right in front of the goalie to take away their eyes and tip the point shot, then hunt for rebounds.' },
-              RW: { x: 460, y: 265, roleTitle: 'Right Wing (High Wall / Bumper)', job: 'Stay open along the half-wall as a quick pass option if RD gets pressured at the blue line.' },
-              LW: { x: 225, y: 175, roleTitle: 'Left Wing (Backdoor / Rebound)', job: 'Position near the far post for backdoor tap-ins, rebound cleanup, and wide deflections.' }
+              RD: { x: 455, y: 515, job: 'Keep your head up at the blue line: take a low wrist shot through traffic, pass D-to-D to LD, or rim it back down the boards.' },
+              LD: { x: 145, y: 515, job: 'Hold the left blue line open for a D-to-D pass and one-timer, while protecting against a counterattack.' },
+              C:  { label: 'F1', roleTitle: 'F1 — Low Forward (Net Front)', x: 305, y: 138, job: 'Stand right in front of the goalie to take away their eyes and tip the point shot, then hunt for rebounds.' },
+              LW: { label: 'F2', roleTitle: 'F2 — Low Forward (Backdoor)', x: 225, y: 175, job: 'Position near the far post for backdoor tap-ins, rebound cleanup, and wide deflections.' },
+              RW: { label: 'F3', roleTitle: 'F3 — High Forward (Half-Wall)', x: 460, y: 265, job: 'Stay open along the half-wall as a quick pass option if RD gets pressured at the blue line.' }
             }
           }
         ]
